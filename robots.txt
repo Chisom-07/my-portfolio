@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ruthayogu.me/sitemap.xml
