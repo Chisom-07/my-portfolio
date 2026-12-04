@@ -1,0 +1,830 @@
+case_study_html = r"""<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Case Study — Learner Performance Dashboard | Ruth Ayogu</title>
+<meta name="description" content="Multi-term assessment dashboard case study transforming 1,150 learner score records across 46 learners and 17 subjects into a 4-tier intervention plan." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' font-weight='700' text-anchor='middle' fill='%23d83a7e'%3ER%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-hover: #18181c;
+  --border: #222228;
+  --border-strong: #32323c;
+  --text: #f4f4f6;
+  --text-muted: #9898a6;
+  --text-faint: #646472;
+  --accent: #d83a7e;
+  --accent-soft: rgba(216, 58, 126, 0.14);
+  --green: #3ecf8e;
+  --amber: #f59e0b;
+  --red: #f87171;
+  --dock-bg: rgba(17, 17, 20, 0.88);
+}
+
+[data-theme="light"] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-hover: #f2f2f5;
+  --border: #e4e4e9;
+  --border-strong: #d0d0d8;
+  --text: #111114;
+  --text-muted: #52525e;
+  --text-faint: #848492;
+  --accent: #d83a7e;
+  --accent-soft: rgba(216, 58, 126, 0.1);
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+  --dock-bg: rgba(255, 255, 255, 0.9);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+  padding-bottom: 6rem;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.container { max-width: 740px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* TOP BAR */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0 1.5rem; }
+.back-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-size: 0.76rem; font-weight: 600; color: var(--text-muted); transition: all 0.2s; }
+.back-pill:hover { border-color: var(--accent); color: var(--text); }
+.theme-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; color: var(--text-muted); transition: border-color 0.2s, color 0.2s; }
+.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+/* HERO */
+.cs-hero { padding: 1rem 0 2rem; border-bottom: 1px solid var(--border); }
+.cs-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.cs-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.65rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text-muted); }
+.cs-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.1rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.85rem; }
+.cs-title em { font-style: italic; color: var(--accent); }
+.cs-sub { font-size: 0.92rem; color: var(--text-muted); max-width: 600px; margin-bottom: 1.5rem; }
+.cs-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.75rem; }
+.btn-accent { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 1.1rem; border-radius: 9px; background: var(--accent); color: #fff; font-size: 0.78rem; font-weight: 600; transition: opacity 0.2s, transform 0.2s; }
+.btn-accent:hover { opacity: 0.92; transform: translateY(-1px); }
+.btn-ghost { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 1.1rem; border-radius: 9px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); font-size: 0.78rem; font-weight: 500; transition: border-color 0.2s, color 0.2s; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; }
+.kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 0.75rem; text-align: center; }
+.kpi-val { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
+.kpi-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); margin-top: 0.2rem; }
+
+/* SECTIONS */
+.sec { padding: 2rem 0; border-bottom: 1px solid var(--border); }
+.sec-num { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+.sec-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.95rem; }
+.prose { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.95rem; }
+.prose strong { color: var(--text); font-weight: 600; }
+
+.meta-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.15rem; }
+.meta-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+.meta-box-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.35rem; }
+.meta-box p { font-size: 0.8rem; color: var(--text-muted); }
+
+.problem-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 10px; padding: 1.15rem 1.25rem; margin-top: 1rem; }
+.problem-box h3 { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); margin-bottom: 0.45rem; }
+.problem-box p { font-size: 0.83rem; color: var(--text-muted); }
+
+/* DATA TABLE */
+.table-wrap { overflow-x: auto; margin-top: 1.1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+thead tr { background: var(--surface-hover); }
+th { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); padding: 0.75rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 0.62rem 0.9rem; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface-hover); }
+.band-high { color: var(--green); font-weight: 500; }
+.band-secure { color: var(--text); }
+.band-developing { color: var(--amber); font-weight: 500; }
+.band-priority { color: var(--red); font-weight: 500; }
+.below-yes { color: var(--red); font-weight: 600; }
+.below-no { color: var(--text-faint); }
+.table-note { font-size: 0.72rem; color: var(--text-faint); margin-top: 0.6rem; font-style: italic; }
+
+/* CLEANING STEPS */
+.steps-list { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.1rem; }
+.step-row { display: grid; grid-template-columns: 34px 1fr; gap: 0.9rem; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem 1rem; }
+.step-num { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 0.75rem; color: var(--accent); }
+.step-body h3 { font-size: 0.86rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+.step-body p { font-size: 0.8rem; color: var(--text-muted); }
+
+/* 4-TIER PILLS */
+.tier-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; margin-top: 1rem; }
+.tier-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 0.7rem; text-align: center; }
+.tier-mini-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+.tier-mini p { font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+
+/* CHARTS */
+#dashboard { scroll-margin-top: 20px; }
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.1rem; }
+.chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; }
+.chart-card.full { grid-column: 1 / -1; }
+.chart-card h3 { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 1rem; }
+canvas { display: block; width: 100% !important; }
+
+/* FINDINGS */
+.findings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+.finding-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; }
+.finding-card.highlight { border-color: var(--accent); background: var(--accent-soft); }
+.finding-num { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+.finding-stat { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.2rem; }
+.finding-card h3 { font-size: 0.86rem; font-weight: 600; color: var(--text); margin-bottom: 0.35rem; }
+.finding-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.55; }
+
+/* INTERVENTION ROWS */
+.tier-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+.tier-row { display: grid; grid-template-columns: 112px 1fr; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.tier-badge { display: flex; align-items: center; justify-content: center; padding: 0.9rem; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; border-right: 1px solid var(--border); }
+.b-priority { background: rgba(248, 113, 113, 0.14); color: var(--red); }
+.b-targeted { background: rgba(216, 58, 126, 0.14); color: var(--accent); }
+.b-watch { background: rgba(245, 158, 11, 0.14); color: var(--amber); }
+.b-enrich { background: rgba(62, 207, 142, 0.14); color: var(--green); }
+.tier-body { padding: 0.95rem 1.1rem; }
+.tier-body h3 { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+.tier-body p { font-size: 0.79rem; color: var(--text-muted); }
+.tier-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-faint); margin-top: 0.45rem; }
+
+/* LIMITATIONS */
+.limit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-top: 1rem; }
+.limit-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; }
+.limit-box h3 { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.7rem; }
+.limit-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.limit-box li { font-size: 0.78rem; color: var(--text-muted); padding-left: 0.95rem; position: relative; line-height: 1.5; }
+.limit-box li::before { content: '→'; position: absolute; left: 0; color: var(--text-faint); }
+.limit-box.improve li::before { color: var(--accent); }
+
+/* FOOTER */
+.footer { padding: 2rem 0 1rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+.footer-thanks { font-size: 0.74rem; color: var(--text-faint); margin-bottom: 0.25rem; }
+.footer-sig { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 2.1rem; line-height: 1; color: var(--text); margin-bottom: 0.45rem; }
+.footer-msg { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.76rem; color: var(--text-muted); border-bottom: 1px dashed var(--border-strong); padding-bottom: 0.15rem; }
+.footer-msg:hover { color: var(--accent); border-color: var(--accent); }
+.footer-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-faint); margin-top: 0.85rem; }
+.footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+.footer-icons { display: flex; gap: 0.45rem; }
+.icon-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); transition: all 0.2s; }
+.icon-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.clock-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
+
+/* FLOATING DOCK */
+.dock { position: fixed; bottom: 1.15rem; left: 50%; transform: translateX(-50%); z-index: 90; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.55rem; background: var(--dock-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border-strong); border-radius: 999px; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42); }
+.dock-icon { position: relative; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); transition: all 0.18s ease; }
+.dock-icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dock-icon:hover { background: var(--surface-hover); color: var(--text); }
+.dock-icon.active { background: var(--text); color: var(--bg); }
+.dock-icon::after { content: attr(data-tip); position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%); padding: 0.2rem 0.5rem; border-radius: 5px; background: var(--surface); border: 1px solid var(--border-strong); font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--text); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.dock-icon:hover::after { opacity: 1; }
+.dock-sep { width: 1px; height: 18px; background: var(--border); margin: 0 0.2rem; }
+.cmd-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.78rem; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); transition: all 0.18s; }
+.cmd-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+.cmd-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+/* CMD+K MODAL */
+.cmd-backdrop { position: fixed; inset: 0; z-index: 150; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; }
+.cmd-backdrop.open { display: flex; }
+.cmd-modal { width: min(92vw, 480px); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+.cmd-input-wrap { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+.cmd-input { width: 100%; background: none; border: none; color: var(--text); font-size: 0.9rem; outline: none; }
+.cmd-results { max-height: 290px; overflow-y: auto; padding: 0.45rem; }
+.cmd-item { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.75rem; border-radius: 8px; font-size: 0.82rem; color: var(--text); transition: background 0.15s; }
+.cmd-item:hover { background: var(--surface-hover); color: var(--accent); }
+.cmd-item span { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: var(--text-faint); }
+
+@media (max-width: 680px) {
+  .kpi-grid, .tier-cards { grid-template-columns: 1fr 1fr; }
+  .meta-two, .chart-grid, .findings-grid, .limit-grid { grid-template-columns: 1fr; }
+  .chart-card.full { grid-column: auto; }
+  .tier-row { grid-template-columns: 1fr; }
+  .tier-badge { border-right: none; border-bottom: 1px solid var(--border); padding: 0.6rem; }
+  .footer-right { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="topbar">
+    <a href="projects.html" class="back-pill">← Back to Projects</a>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch light or dark theme" title="Toggle theme">
+      <span id="themeIcon">☀</span>
+    </button>
+  </header>
+
+  <!-- HERO -->
+  <section class="cs-hero">
+    <div class="cs-tags">
+      <span class="cs-tag">Data Analysis</span>
+      <span class="cs-tag">Learning Analytics</span>
+      <span class="cs-tag">Excel Dashboard</span>
+      <span class="cs-tag">Intervention Design</span>
+    </div>
+    <h1 class="cs-title">Learner Performance Analysis &amp; <em>Intervention Dashboard</em></h1>
+    <p class="cs-sub">A multi-term assessment dashboard that transforms raw learner scores into clear performance insights, identifies recurring learning gaps, and recommends targeted academic interventions.</p>
+
+    <div class="cs-actions">
+      <a href="learner-performance-analysis-and-intervention-dashboard.xlsx" class="btn-accent" download>↓ Download Excel Dashboard (.xlsx)</a>
+      <a href="#dashboard" class="btn-ghost">Jump to Visual Charts ↓</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-val">46</div><div class="kpi-lbl">Learners Analysed</div></div>
+      <div class="kpi-card"><div class="kpi-val">1,150</div><div class="kpi-lbl">Assessment Records</div></div>
+      <div class="kpi-card"><div class="kpi-val">17</div><div class="kpi-lbl">Subjects Tracked</div></div>
+      <div class="kpi-card"><div class="kpi-val">87.3%</div><div class="kpi-lbl">Cohort Average</div></div>
+    </div>
+  </section>
+
+  <!-- 01. OVERVIEW -->
+  <section class="sec">
+    <div class="sec-num">01 — Project Overview</div>
+    <h2 class="sec-title">What this project does</h2>
+    <p class="prose">This Excel-based dashboard was designed to replace a fragmented, score-only reporting system with a structured analytical tool that a classroom teacher or academic coordinator could actually use. Rather than simply showing totals and positions, it answers the questions that matter most: <strong>Which learners are falling behind? Is a gap isolated or recurring? What should happen next?</strong></p>
+    <p class="prose">The dashboard processes three terms of assessment data for a cohort of 46 learners across 17 subjects — 1,150 individual score records in total — and produces four analytical outputs: a summary dashboard, a learner-level analysis sheet, a subject-and-term breakdown, and a ready-to-use intervention plan with recommended support actions for every flagged learner.</p>
+    <div class="meta-two">
+      <div class="meta-box">
+        <div class="meta-box-lbl">Role</div>
+        <p>Data analysis · Dashboard design · Intervention planning</p>
+      </div>
+      <div class="meta-box">
+        <div class="meta-box-lbl">Tools Used</div>
+        <p>Microsoft Excel · Data Cleaning · Data Visualisation · Learning Analytics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. ORIGINAL PROBLEM -->
+  <section class="sec">
+    <div class="sec-num">02 — The Original Problem</div>
+    <h2 class="sec-title">What was missing</h2>
+    <p class="prose">The source workbook stored assessment scores across three separate term sheets. Each sheet showed a learner's scores by subject, their total marks, and their class position — but nothing more. There was <strong>no way to see patterns across terms, no mechanism for identifying recurring gaps, and no structure for deciding which learners needed support and what that support should look like.</strong></p>
+    <div class="problem-box">
+      <h3>The gap that needed solving</h3>
+      <p>A teacher looking at Term 1 scores could see that a learner scored 50 in IGBO. But was that a one-off? Had it happened in Term 2 as well? Was IGBO a class-wide weakness or an individual struggle? Without a cross-term view, those questions had no answer — and without answers, interventions were guesswork.</p>
+    </div>
+  </section>
+
+  <!-- 03. RAW GRADESHEET -->
+  <section class="sec">
+    <div class="sec-num">03 — The Raw Gradesheet</div>
+    <h2 class="sec-title">What the source data looked like</h2>
+    <p class="prose">Before any cleaning, the data was a flat list of learner names, subject scores, totals, and positions — repeated across three separate sheets with no consistent learner identifiers, no cross-term linking, and no performance flags. The sample below shows a representative extract once restructured into one unified table.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Term</th><th>Learner ID</th><th>Subject</th><th>Score (%)</th><th>Below 70%</th><th>Performance Band</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Term 1</td><td>L017</td><td>FRENCH</td><td>58</td><td class="below-yes">Yes</td><td class="band-priority">Priority</td></tr>
+          <tr><td>Term 1</td><td>L017</td><td>IGBO</td><td>50</td><td class="below-yes">Yes</td><td class="band-priority">Priority</td></tr>
+          <tr><td>Term 1</td><td>L017</td><td>VERBAL</td><td>66</td><td class="below-yes">Yes</td><td class="band-developing">Developing</td></tr>
+          <tr><td>Term 1</td><td>L017</td><td>ENGLISH</td><td>70</td><td class="below-no">No</td><td class="band-secure">Secure</td></tr>
+          <tr><td>Term 2</td><td>L017</td><td>IGBO</td><td>37</td><td class="below-yes">Yes</td><td class="band-priority">Priority</td></tr>
+          <tr><td>Term 2</td><td>L017</td><td>YORUBA</td><td>53</td><td class="below-yes">Yes</td><td class="band-priority">Priority</td></tr>
+          <tr><td>Term 2</td><td>L017</td><td>FRENCH</td><td>66</td><td class="below-yes">Yes</td><td class="band-developing">Developing</td></tr>
+          <tr><td>Term 1</td><td>L029</td><td>NATIONAL VALUES</td><td>56</td><td class="below-yes">Yes</td><td class="band-priority">Priority</td></tr>
+          <tr><td>Term 2</td><td>L029</td><td>IGBO</td><td>23</td><td class="below-yes">Yes</td><td class="band-priority">Priority</td></tr>
+          <tr><td>Term 2</td><td>L029</td><td>PRE-VOCATIONAL</td><td>42</td><td class="below-yes">Yes</td><td class="band-priority">Priority</td></tr>
+          <tr><td>Term 1</td><td>L018</td><td>MATHEMATICS</td><td>100</td><td class="below-no">No</td><td class="band-high">High</td></tr>
+          <tr><td>Term 1</td><td>L018</td><td>MUSIC</td><td>100</td><td class="below-no">No</td><td class="band-high">High</td></tr>
+          <tr><td>Term 3</td><td>L039</td><td>HISTORY</td><td>58</td><td class="below-yes">Yes</td><td class="band-priority">Priority</td></tr>
+          <tr><td>Term 3</td><td>L039</td><td>CREATIVE ARTS</td><td>52</td><td class="below-yes">Yes</td><td class="band-priority">Priority</td></tr>
+          <tr><td>Term 1</td><td>L002</td><td>MATHEMATICS</td><td>100</td><td class="below-no">No</td><td class="band-high">High</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Sample extract from the 1,150-record Analysis Data sheet. Learner names replaced with stable anonymised IDs. Full dataset spans Terms 1–3, 17 subjects, 46 learners.</p>
+  </section>
+
+  <!-- 04. DATA CLEANING -->
+  <section class="sec">
+    <div class="sec-num">04 — Data Cleaning &amp; Anonymisation</div>
+    <h2 class="sec-title">Preparing the data for analysis</h2>
+    <p class="prose">Before any analysis could begin, the source data needed to be restructured, standardised, and de-identified across all three term sheets.</p>
+    <div class="steps-list">
+      <div class="step-row">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Identity Standardisation &amp; Anonymisation</h3>
+          <p>Learner names were reviewed across all three terms. Where the same individual appeared in multiple terms, a stable anonymised ID (L001–L046) was assigned and names were fully replaced throughout.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Data Reshaping</h3>
+          <p>Reshaped wide subject columns into a normalized long-format table — one row per subject-score record — with columns for Term, Learner ID, Subject, Score, Below-Threshold Flag, and Performance Band.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Threshold &amp; Band Classification</h3>
+          <p>Applied a 70% support threshold to all scores and classified every record into four bands: High (85–100%), Secure (70–84%), Developing (60–69%), and Priority (&lt;60%).</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Cross-Term Pattern Detection</h3>
+          <p>Matched learner IDs across consecutive terms to separate isolated low scores from recurring subject difficulties, applying term-change tracking only where identity confidence was high.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. ANALYSIS APPROACH -->
+  <section class="sec">
+    <div class="sec-num">05 — Analysis Approach</div>
+    <h2 class="sec-title">How the analysis was structured</h2>
+    <p class="prose">Structured across three levels — <strong>cohort level</strong> (class averages and term trends), <strong>subject level</strong> (class strengths vs. areas of concern), and <strong>learner level</strong> — using a four-tier classification system:</p>
+    <div class="tier-cards">
+      <div class="tier-mini">
+        <div class="tier-mini-lbl" style="color:var(--red);">PRIORITY</div>
+        <p>Average below threshold or 3+ critical subjects</p>
+      </div>
+      <div class="tier-mini">
+        <div class="tier-mini-lbl" style="color:var(--accent);">TARGETED</div>
+        <p>2–3 subjects below threshold</p>
+      </div>
+      <div class="tier-mini">
+        <div class="tier-mini-lbl" style="color:var(--amber);">WATCH</div>
+        <p>1 subject below threshold</p>
+      </div>
+      <div class="tier-mini">
+        <div class="tier-mini-lbl" style="color:var(--green);">ENRICHMENT</div>
+        <p>No subjects below threshold</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. DASHBOARD PREVIEW -->
+  <section class="sec" id="dashboard">
+    <div class="sec-num">06 — Dashboard Preview</div>
+    <h2 class="sec-title">Visual performance overview</h2>
+    <p class="prose">Rendered directly from the dashboard dataset, replicating the core visualisation panels built in Excel (automatically adapts to light and dark mode).</p>
+    <div class="chart-grid">
+      <div class="chart-card full">
+        <h3>Subject Performance — Overall Average (%) · Threshold: 70%</h3>
+        <canvas id="subjectChart" height="270"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Term-by-Term Cohort Average (%)</h3>
+        <canvas id="termChart" height="220"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Performance Band Distribution (1,150 records)</h3>
+        <canvas id="bandChart" height="220"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. KEY FINDINGS -->
+  <section class="sec">
+    <div class="sec-num">07 — Key Findings</div>
+    <h2 class="sec-title">What the data revealed</h2>
+    <div class="findings-grid">
+      <div class="finding-card highlight">
+        <div class="finding-num">Finding 01</div>
+        <div class="finding-stat">87.3%</div>
+        <h3>Strong Overall Cohort Performance</h3>
+        <p>Class average across all three terms and 17 subjects was 87.3% (Term 1: 87.1%, Term 2: 87.4%, Term 3: 87.3%), indicating stable cohort-level performance.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 02</div>
+        <div class="finding-stat">IGBO</div>
+        <h3>Persistent Class-Wide Weakness</h3>
+        <p>IGBO averaged 76.3% with 20 below-threshold records — the highest of any subject — signaling a class-wide instructional need alongside Creative Arts (78.6%) and French (80.1%).</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 03</div>
+        <div class="finding-stat">9</div>
+        <h3>Priority Learner-Term Records</h3>
+        <p>Nine learner-term combinations met the Priority threshold. L029 (Terms 1 &amp; 2) and L017 (Terms 1–3) showed the most consistent multi-term language gaps.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 04</div>
+        <div class="finding-stat">67.1%</div>
+        <h3>Recurring vs. Isolated Gaps</h3>
+        <p>Seven learner-term records showed recurring difficulties in consecutive terms — most notably L029 across French, Yoruba, and Igbo, where Term 2 average dropped to 59.7%.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 05</div>
+        <h3>Class Strengths</h3>
+        <p>Music (93.8%), Literature (93.0%), and Religious Studies (91.8%) led all subjects across three terms, providing strong confidence anchors.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 06</div>
+        <h3>High-Performing Learners</h3>
+        <p>L018 achieved 97.7% average across two terms, followed by L040 (97.6%) and L027 (97.5%) — strong candidates for extension tasks and structured peer support.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. INTERVENTION RECOMMENDATIONS -->
+  <section class="sec">
+    <div class="sec-num">08 — Intervention Recommendations</div>
+    <h2 class="sec-title">Who gets what support — and why</h2>
+    <p class="prose">Every learner-term record is mapped to a four-tier support protocol designed for review after each assessment cycle.</p>
+    <div class="tier-list">
+      <div class="tier-row">
+        <div class="tier-badge b-priority">Priority<br>Support</div>
+        <div class="tier-body">
+          <h3>One-to-one diagnostic coaching + weekly monitored practice</h3>
+          <p>Applied to learners with average below 70% or 3+ critical subjects below threshold, isolating root causes before assigning targeted practice.</p>
+          <div class="tier-meta">Flagged: L029 (T1–T2), L039 (T3), L017 (T1–T3), L046 (T1), L022 (T3), L021 (T2)</div>
+        </div>
+      </div>
+      <div class="tier-row">
+        <div class="tier-badge b-targeted">Targeted<br>Support</div>
+        <div class="tier-body">
+          <h3>Small-group support twice weekly + short progress checks</h3>
+          <p>Applied to learners with 2–3 subjects below threshold, focusing specifically on flagged areas rather than whole-class re-teaching.</p>
+          <div class="tier-meta">Flagged: L021 (T1), L046 (T2), L025 (T2), L035 (T1)</div>
+        </div>
+      </div>
+      <div class="tier-row">
+        <div class="tier-badge b-watch">Watch<br>List</div>
+        <div class="tier-body">
+          <h3>Focused revision activities + differentiated resources</h3>
+          <p>Applied to learners with one subject below threshold for light-touch monitoring and subject-specific revision before the next assessment point.</p>
+          <div class="tier-meta">Flagged: L014 (T1–T2), L024 (T1), L025 (T1), L035 (T1–T2), L041 (T1–T2)</div>
+        </div>
+      </div>
+      <div class="tier-row">
+        <div class="tier-badge b-enrich">Enrichment<br>Track</div>
+        <div class="tier-body">
+          <h3>Extension tasks + independent projects + peer-support roles</h3>
+          <p>Applied to learners with zero subjects below threshold to sustain challenge and create structured peer-learning support.</p>
+          <div class="tier-meta">Majority of cohort, including L018, L030, L033, and L034 (85%+ averages)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09. LIMITATIONS & IMPROVEMENTS -->
+  <section class="sec">
+    <div class="sec-num">09 — Limitations &amp; Improvements</div>
+    <h2 class="sec-title">What this analysis can and cannot tell us</h2>
+    <div class="limit-grid">
+      <div class="limit-box">
+        <h3 style="color:var(--red);">Current Limitations</h3>
+        <ul>
+          <li>Third-term learner identities did not reliably match Terms 1–2, limiting individual Term 3 change tracking</li>
+          <li>Scores alone do not capture attendance, assessment difficulty, or external context</li>
+          <li>No item-level breakdown to pinpoint specific sub-skills missed inside a subject</li>
+          <li>Intervention outcomes are not yet logged post-support to measure lift</li>
+        </ul>
+      </div>
+      <div class="limit-box improve">
+        <h3 style="color:var(--accent);">Recommended Improvements</h3>
+        <ul>
+          <li>Assign a permanent learner ID at enrolment across every term and academic year</li>
+          <li>Tag assessment tasks with specific learning objectives for skill-level item analysis</li>
+          <li>Track attendance alongside scores to distinguish instructional gaps from missed classes</li>
+          <li>Add a post-intervention outcome column refreshed after every assessment cycle</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <div class="footer-thanks">thanks for stopping by.</div>
+      <div class="footer-sig">Ruth Ayogu</div>
+      <a href="mailto:chisomruth07@gmail.com?subject=Hello%20Ruth" class="footer-msg">send me a quick message ↗</a>
+      <div class="footer-meta">Lagos, Nigeria · © 2026 Ruth Ayogu</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-icons">
+        <a href="https://github.com/Chisom-07" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/ruth-ayogu" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="mailto:chisomruth07@gmail.com" class="icon-btn" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="learner-performance-analysis-and-intervention-dashboard.xlsx" class="icon-btn" aria-label="Download Dashboard" title="Download Dashboard" download>
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="clock-pill" id="lagosClock">--:--:-- WAT</div>
+    </div>
+  </footer>
+</div>
+
+<!-- FLOATING DOCK -->
+<nav class="dock" aria-label="Primary navigation dock">
+  <a href="index.html" class="dock-icon" data-tip="Home" aria-label="Home">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+  </a>
+  <a href="projects.html" class="dock-icon active" data-tip="Projects & Case Studies" aria-label="Projects and Case Studies">
+    <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+  </a>
+  <a href="about.html" class="dock-icon" data-tip="About Me" aria-label="About Me">
+    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+  </a>
+  <a href="mailto:chisomruth07@gmail.com?subject=Hello%20Ruth" class="dock-icon" data-tip="Send a Note" aria-label="Send a Note">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+  </a>
+  <span class="dock-sep"></span>
+  <button type="button" class="cmd-btn" id="openCmd" aria-label="Search portfolio">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <span>Ctrl K</span>
+  </button>
+</nav>
+
+<!-- CMD+K MODAL -->
+<div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick search">
+  <div class="cmd-modal">
+    <div class="cmd-input-wrap">
+      <span style="color:var(--accent);font-family:'JetBrains Mono',monospace;">/</span>
+      <input type="text" class="cmd-input" id="cmdInput" placeholder="Search projects, about me, case study, tools..." autocomplete="off" />
+      <button type="button" id="closeCmd" style="font-size:0.75rem;color:var(--text-faint);">ESC</button>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<script>
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+
+function getThemeColors() {
+  const isLight = root.getAttribute('data-theme') === 'light';
+  return {
+    bg: isLight ? '#ffffff' : '#111114',
+    grid: isLight ? '#e4e4e9' : '#222228',
+    text: isLight ? '#52525e' : '#9898a6',
+    strong: isLight ? '#111114' : '#f4f4f6',
+    accent: '#d83a7e',
+    green: isLight ? '#16a34a' : '#3ecf8e',
+    amber: isLight ? '#d97706' : '#f59e0b',
+    red: isLight ? '#dc2626' : '#f87171'
+  };
+}
+
+function drawBarChart(canvasId, labels, values) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const c = getThemeColors();
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.offsetWidth;
+  const H = parseInt(canvas.getAttribute('height')) || 270;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const pad = { top: 20, right: 16, bottom: 56, left: 36 };
+  const cW = W - pad.left - pad.right;
+  const cH = H - pad.top - pad.bottom;
+  const n = labels.length;
+  const barW = (cW / n) * 0.62;
+  const gap = cW / n;
+  const minV = 60, maxV = 100;
+
+  [60, 70, 80, 90, 100].forEach(v => {
+    const y = pad.top + cH - ((v - minV) / (maxV - minV)) * cH;
+    ctx.strokeStyle = v === 70 ? c.accent : c.grid;
+    ctx.lineWidth = v === 70 ? 1.5 : 0.8;
+    ctx.setLineDash(v === 70 ? [4, 3] : []);
+    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + cW, y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = v === 70 ? c.accent : c.text;
+    ctx.font = `${v === 70 ? '700' : '400'} 9px "JetBrains Mono", monospace`;
+    ctx.textAlign = 'right';
+    ctx.fillText(v, pad.left - 6, y + 3);
+  });
+
+  values.forEach((v, i) => {
+    const x = pad.left + i * gap + (gap - barW) / 2;
+    const barH = ((v - minV) / (maxV - minV)) * cH;
+    const y = pad.top + cH - barH;
+    ctx.fillStyle = v >= 85 ? c.accent : v >= 78 ? '#9e4770' : c.amber;
+    ctx.beginPath();
+    ctx.roundRect(x, y, barW, barH, [3, 3, 0, 0]);
+    ctx.fill();
+
+    ctx.fillStyle = c.strong;
+    ctx.font = '600 8px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(v.toFixed(1), x + barW / 2, y - 4);
+  });
+
+  labels.forEach((l, i) => {
+    const x = pad.left + i * gap + gap / 2;
+    ctx.fillStyle = c.text;
+    ctx.font = '500 8px "JetBrains Mono", monospace';
+    ctx.textAlign = 'right';
+    ctx.save();
+    ctx.translate(x + 3, pad.top + cH + 10);
+    ctx.rotate(-Math.PI / 4);
+    ctx.fillText(l, 0, 0);
+    ctx.restore();
+  });
+}
+
+function drawLineChart(canvasId, labels, data) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const c = getThemeColors();
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.offsetWidth;
+  const H = parseInt(canvas.getAttribute('height')) || 220;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const pad = { top: 28, right: 28, bottom: 36, left: 42 };
+  const cW = W - pad.left - pad.right;
+  const cH = H - pad.top - pad.bottom;
+  const n = labels.length;
+  const minV = 85, maxV = 90;
+
+  [85, 86, 87, 88, 89, 90].forEach(v => {
+    const y = pad.top + cH - ((v - minV) / (maxV - minV)) * cH;
+    ctx.strokeStyle = c.grid; ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + cW, y); ctx.stroke();
+    ctx.fillStyle = c.text; ctx.font = '9px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+    ctx.fillText(v + '%', pad.left - 6, y + 3);
+  });
+
+  const pts = data.map((v, i) => ({
+    x: pad.left + i * (cW / (n - 1)),
+    y: pad.top + cH - ((v - minV) / (maxV - minV)) * cH
+  }));
+
+  ctx.strokeStyle = c.accent; ctx.lineWidth = 2.5;
+  ctx.beginPath(); pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+
+  ctx.beginPath();
+  pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+  ctx.lineTo(pts[pts.length - 1].x, pad.top + cH);
+  ctx.lineTo(pts[0].x, pad.top + cH);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(216, 58, 126, 0.12)'; ctx.fill();
+
+  pts.forEach((p, i) => {
+    ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = c.strong; ctx.font = '700 9px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText(data[i].toFixed(1) + '%', p.x, p.y - 10);
+  });
+
+  labels.forEach((l, i) => {
+    const x = pad.left + i * (cW / (n - 1));
+    ctx.fillStyle = c.strong; ctx.font = '600 10px Inter, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(l, x, pad.top + cH + 18);
+  });
+}
+
+function drawDonutChart(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const c = getThemeColors();
+  const slices = [
+    { val: 772, color: c.accent, label: 'High (85–100%)' },
+    { val: 272, color: c.green, label: 'Secure (70–84%)' },
+    { val: 70, color: c.amber, label: 'Developing (60–69%)' },
+    { val: 36, color: c.red, label: 'Priority (<60%)' }
+  ];
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.offsetWidth;
+  const H = parseInt(canvas.getAttribute('height')) || 220;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const cx = W * 0.34, cy = H / 2, r = Math.min(W * 0.28, H * 0.38), ir = r * 0.56;
+  const total = slices.reduce((s, sl) => s + sl.val, 0);
+  let start = -Math.PI / 2;
+
+  slices.forEach(sl => {
+    const sweep = (sl.val / total) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, start + sweep);
+    ctx.closePath();
+    ctx.fillStyle = sl.color;
+    ctx.fill();
+    start += sweep;
+  });
+
+  ctx.beginPath(); ctx.arc(cx, cy, ir, 0, Math.PI * 2); ctx.fillStyle = c.bg; ctx.fill();
+  ctx.fillStyle = c.strong; ctx.font = '700 14px Inter, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('1,150', cx, cy + 4);
+  ctx.fillStyle = c.text; ctx.font = '9px "JetBrains Mono", monospace';
+  ctx.fillText('records', cx, cy + 16);
+
+  const lx = W * 0.65, ly = cy - slices.length * 14;
+  slices.forEach((sl, i) => {
+    const y = ly + i * 28;
+    ctx.fillStyle = sl.color; ctx.fillRect(lx - 14, y - 8, 9, 9);
+    ctx.fillStyle = c.strong; ctx.font = '600 9px Inter, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(sl.label, lx, y + 1);
+    ctx.fillStyle = c.text; ctx.font = '9px "JetBrains Mono", monospace';
+    ctx.fillText(`${sl.val} (${Math.round(sl.val / total * 100)}%)`, lx, y + 13);
+  });
+}
+
+function drawAllCharts() {
+  const subjects = ['MUSIC','LIT','RS','B.SCI','NAT.VAL','QUANT','MATHS','HIST','VERBAL','YORUBA','PRE-VOC','ENG','HANDWR','DICTION','FRENCH','CR.ARTS','IGBO'];
+  const savgs = [93.8, 93.0, 91.8, 90.7, 90.1, 90.1, 89.2, 88.8, 88.6, 88.2, 88.1, 86.4, 85.8, 81.9, 80.1, 78.6, 76.3];
+  drawBarChart('subjectChart', subjects, savgs);
+  drawLineChart('termChart', ['Term 1', 'Term 2', 'Term 3'], [87.1, 87.4, 87.3]);
+  drawDonutChart('bandChart');
+}
+
+function applyTheme(t) {
+  root.setAttribute('data-theme', t);
+  if (themeIcon) themeIcon.textContent = t === 'dark' ? '☀' : '☾';
+  localStorage.setItem('ruth-theme', t);
+  drawAllCharts();
+}
+applyTheme(localStorage.getItem('ruth-theme') || 'dark');
+themeToggle.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+window.addEventListener('resize', drawAllCharts);
+
+function updateClock() {
+  const el = document.getElementById('lagosClock');
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(new Date()).toUpperCase();
+  el.textContent = `${fmt} WAT`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+const searchItems = [
+  { label: 'Home — Ruth Ayogu Portfolio', tag: 'Page', url: 'index.html' },
+  { label: 'Projects & Case Studies Showcase', tag: 'Page', url: 'projects.html' },
+  { label: 'About Me — Profile, Schema & Off the Clock', tag: 'Page', url: 'about.html' },
+  { label: 'Download Excel Dashboard (.xlsx)', tag: 'File', url: 'learner-performance-analysis-and-intervention-dashboard.xlsx' },
+  { label: 'Plant Power: The Photosynthesis Mystery (Genially)', tag: 'eLearning', url: 'https://view.genially.com/6aa2ad438f9ca5588d12010a' },
+  { label: 'LearnAid — AI Course Generator', tag: 'EdTech Tool', url: 'https://learnaid.lovable.app' },
+  { label: 'LearnQuest — Learning Management System', tag: 'LMS Tool', url: 'https://learnquest.odiuko.ng' },
+  { label: 'Switch to Developer Portfolio ↗', tag: 'External', url: 'https://chisom-07.github.io' },
+  { label: 'Email Ruth (chisomruth07@gmail.com)', tag: 'Contact', url: 'mailto:chisomruth07@gmail.com' }
+];
+
+const cmdBackdrop = document.getElementById('cmdBackdrop');
+const cmdInput = document.getElementById('cmdInput');
+const cmdResults = document.getElementById('cmdResults');
+
+function renderCmd(q = '') {
+  const term = q.trim().toLowerCase();
+  const filtered = searchItems.filter(i => i.label.toLowerCase().includes(term) || i.tag.toLowerCase().includes(term));
+  cmdResults.innerHTML = filtered.length
+    ? filtered.map(i => `<a href="${i.url}" ${i.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="cmd-item">${i.label}<span>${i.tag}</span></a>`).join('')
+    : '<div class="cmd-item" style="color:var(--text-faint);">No matching items found.</div>';
+}
+
+function openPalette() { cmdBackdrop.classList.add('open'); cmdInput.value = ''; renderCmd(); setTimeout(() => cmdInput.focus(), 30); }
+function closePalette() { cmdBackdrop.classList.remove('open'); }
+
+document.getElementById('openCmd').addEventListener('click', openPalette);
+document.getElementById('closeCmd').addEventListener('click', closePalette);
+cmdBackdrop.addEventListener('click', e => { if (e.target === cmdBackdrop) closePalette(); });
+cmdResults.addEventListener('click', e => { if (e.target.closest('.cmd-item')) closePalette(); });
+cmdInput.addEventListener('input', e => renderCmd(e.target.value));
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdBackdrop.classList.contains('open') ? closePalette() : openPalette(); }
+  else if (e.key === 'Escape' && cmdBackdrop.classList.contains('open')) closePalette();
+});
+</script>
+</body>
+</html>
+"""
+
+with open("case-study.html", "w", encoding="utf-8") as f:
+    f.write(case_study_html)
+
+print("Generated updated case-study.html successfully.")
