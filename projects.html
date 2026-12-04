@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Projects &amp; Case Studies | Ruth Ayogu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' font-weight='700' text-anchor='middle' fill='%23d83a7e'%3ER%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-hover: #18181c;
+  --border: #222228;
+  --border-strong: #32323c;
+  --text: #f4f4f6;
+  --text-muted: #9898a6;
+  --text-faint: #646472;
+  --accent: #d83a7e;
+  --accent-soft: rgba(216, 58, 126, 0.14);
+  --green: #3ecf8e;
+  --amber: #f59e0b;
+  --red: #f87171;
+  --dock-bg: rgba(17, 17, 20, 0.88);
+}
+
+[data-theme="light"] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-hover: #f2f2f5;
+  --border: #e4e4e9;
+  --border-strong: #d0d0d8;
+  --text: #111114;
+  --text-muted: #52525e;
+  --text-faint: #848492;
+  --accent: #d83a7e;
+  --accent-soft: rgba(216, 58, 126, 0.1);
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+  --dock-bg: rgba(255, 255, 255, 0.9);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+  padding-bottom: 6rem;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.container { max-width: 740px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* TOP BAR & DUAL-MODE SWITCHER */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0 1.5rem; }
+.mode-switch { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+.mode-pill { position: relative; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.95rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); transition: all 0.2s ease; }
+.mode-pill.active { background: var(--accent); color: #ffffff; }
+.mode-pill.external { border: 1px solid var(--border-strong); color: var(--text); }
+.mode-pill.external:hover { border-color: var(--accent); color: var(--accent); }
+.mode-dot { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.mode-dot.seen { display: none; }
+
+@keyframes nudgeRing {
+  0%   { box-shadow: 0 0 0 0 rgba(216, 58, 126, 0.55); transform: rotate(0deg); }
+  25%  { transform: rotate(-2deg); }
+  50%  { box-shadow: 0 0 0 7px rgba(216, 58, 126, 0); transform: rotate(2deg); }
+  75%  { transform: rotate(-1deg); }
+  100% { box-shadow: 0 0 0 0 rgba(216, 58, 126, 0); transform: rotate(0deg); }
+}
+.mode-pill.nudge { animation: nudgeRing 1.1s ease-in-out 0.6s 3; }
+
+.theme-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; color: var(--text-muted); transition: border-color 0.2s, color 0.2s; }
+.theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+/* HERO */
+.hero { text-align: center; padding: 1.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+.avatar-wrap { position: relative; width: 78px; height: 78px; margin: 0 auto 1rem; }
+.avatar-ring { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--surface-hover), var(--surface)); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; background-image: radial-gradient(var(--text-faint) 1px, transparent 1px); background-size: 5px 5px; }
+.avatar-initials { background: var(--bg); border: 1px solid var(--border-strong); padding: 0.25rem 0.55rem; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.status-dot { position: absolute; bottom: 3px; right: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--green); border: 2.5px solid var(--bg); }
+.hero-script { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(2.8rem, 6vw, 3.6rem); line-height: 1; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.45rem; }
+.hero-kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.75rem; }
+.hero-kicker span { color: var(--accent); margin: 0 0.35rem; }
+.hero-tagline { font-size: 0.92rem; color: var(--text-muted); max-width: 470px; margin: 0 auto 1.25rem; }
+.contact-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+.pill-link { display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.42rem 0.85rem; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; font-size: 0.76rem; font-weight: 500; color: var(--text-muted); transition: all 0.2s ease; }
+.pill-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.pill-link:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
+.pill-link .arrow { font-size: 0.68rem; color: var(--text-faint); }
+.metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+.metric-val { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
+.metric-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin-top: 0.15rem; }
+
+/* SECTIONS */
+.sec { padding: 2rem 0; border-bottom: 1px solid var(--border); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.15rem; flex-wrap: wrap; }
+.sec-title { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+.sec-sub { font-size: 0.78rem; color: var(--text-faint); max-width: 360px; }
+
+/* ACCORDION ("A SHORT RECORD") */
+.exp-list { display: flex; flex-direction: column; gap: 0.55rem; }
+.exp-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color 0.2s ease; }
+.exp-item:hover, .exp-item.open { border-color: var(--border-strong); }
+.exp-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1rem; text-align: left; }
+.exp-left { display: flex; align-items: flex-start; gap: 0.75rem; }
+.exp-num { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-faint); padding-top: 0.18rem; }
+.exp-role { font-size: 0.88rem; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.now-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--green); display: inline-flex; align-items: center; gap: 0.25rem; }
+.now-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+.exp-org { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-faint); margin-top: 0.15rem; }
+.exp-toggle-icon { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--text-muted); flex-shrink: 0; transition: all 0.2s ease; }
+.exp-item.open .exp-toggle-icon { background: var(--text); color: var(--bg); border-color: var(--text); transform: rotate(45deg); }
+.exp-body { display: none; padding: 0.85rem 1rem 1rem 2.35rem; border-top: 1px dashed var(--border); margin-top: 0.15rem; }
+.exp-item.open .exp-body { display: block; }
+.exp-grid { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.exp-bullets li { font-size: 0.8rem; color: var(--text-muted); padding-left: 0.9rem; position: relative; line-height: 1.55; }
+.exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+.exp-stack-col { min-width: 115px; }
+.stack-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.4rem; }
+.stack-pills { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.stack-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; padding: 0.2rem 0.45rem; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; color: var(--text-muted); }
+
+/* SELECTED WORK (2x2 GRID) */
+.work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+.work-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease; }
+.work-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.work-thumb { height: 126px; background: var(--bg); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.work-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+.thumb-art { width: 100%; height: 100%; padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 80% 20%, var(--accent-soft), transparent 65%); }
+.thumb-badge { align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; padding: 0.18rem 0.5rem; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); color: var(--accent); }
+.thumb-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.35rem; line-height: 1.15; color: var(--text); }
+.work-meta { padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+.work-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+.work-name { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+.work-hook { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; line-height: 1.45; }
+.work-arrow { width: 26px; height: 26px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--text-muted); flex-shrink: 0; transition: all 0.2s; }
+.work-card:hover .work-arrow { background: var(--accent); border-color: var(--accent); color: #fff; }
+.work-bottom { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; padding-top: 0.45rem; border-top: 1px dashed var(--border); }
+.work-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.work-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-faint); }
+.work-extra-link { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--accent); font-weight: 500; }
+.work-extra-link:hover { text-decoration: underline; }
+
+/* 3-GROUP LOOPING CREDENTIAL & TOOL DECKS */
+.decks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+.deck-group { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.deck-header { display: flex; align-items: center; justify-content: space-between; }
+.deck-heading { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+.deck-counter { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--text-faint); }
+.deck-stage { position: relative; height: 158px; user-select: none; touch-action: pan-y; }
+.deck-card { position: absolute; inset: 0; background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px; padding: 0.85rem; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, border-color 0.2s; will-change: transform, opacity; }
+.deck-card:hover { border-color: var(--accent); }
+.deck-card[data-pos="0"] { z-index: 3; transform: translateY(0) scale(1); opacity: 1; }
+.deck-card[data-pos="1"] { z-index: 2; transform: translateY(6px) scale(0.96); opacity: 0.65; pointer-events: none; }
+.deck-card[data-pos="2"] { z-index: 1; transform: translateY(12px) scale(0.92); opacity: 0.32; pointer-events: none; }
+.deck-card[data-pos="hidden"] { z-index: 0; transform: translateY(12px) scale(0.9); opacity: 0; pointer-events: none; }
+.deck-card.fly-out { transform: translateX(115%) rotate(10deg) !important; opacity: 0 !important; }
+.card-issuer { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.card-title { font-size: 0.82rem; font-weight: 600; color: var(--text); line-height: 1.35; margin-top: 0.25rem; }
+.card-detail { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.25rem; line-height: 1.4; }
+.card-verify { display: inline-flex; align-items: center; gap: 0.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 500; color: var(--text); padding-top: 0.45rem; border-top: 1px dashed var(--border); align-self: flex-start; }
+.card-verify:hover { color: var(--accent); }
+.deck-controls { display: flex; align-items: center; justify-content: space-between; padding-top: 0.2rem; }
+.deck-hint { font-size: 0.66rem; color: var(--text-faint); }
+.deck-next { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); color: var(--text); transition: all 0.2s; }
+.deck-next:hover { border-color: var(--accent); color: var(--accent); }
+
+/* DIAGNOSTIC CYCLE STRIP */
+.cycle-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+.cycle-step { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 0.7rem 0.65rem; }
+.cycle-num { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--accent); margin-bottom: 0.25rem; }
+.cycle-name { font-size: 0.75rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+.cycle-desc { font-size: 0.68rem; color: var(--text-muted); line-height: 1.4; }
+
+/* SHOWCASE PROJECT CARDS (PROJECTS PAGE - MATCHING SCREENSHOT) */
+.showcase-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.25rem; }
+.showcase-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+.showcase-card:hover { border-color: var(--border-strong); }
+.showcase-media {
+  position: relative;
+  min-height: 250px;
+  background: var(--bg);
+  background-image:
+    linear-gradient(45deg, rgba(216,58,126,0.06) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(216,58,126,0.06) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(216,58,126,0.06) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(216,58,126,0.06) 75%);
+  background-size: 28px 28px;
+  background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+  border-right: 1px solid var(--border);
+  padding: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.showcase-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 205px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.showcase-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.showcase-art { padding: 1.25rem; height: 100%; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 80% 15%, var(--accent-soft), transparent 70%); }
+.showcase-art-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.65rem; line-height: 1.15; color: var(--text); }
+.showcase-art-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+.showcase-body { padding: 1.35rem 1.45rem; display: flex; flex-direction: column; }
+.showcase-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.showcase-title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.status-pill { display: inline-flex; align-items: center; gap: 0.35rem; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; padding-top: 0.2rem; }
+.status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.status-pill.building::before { background: var(--amber); }
+.showcase-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+/* TABS INSIDE PROJECT CARD (Description | Features) */
+.sc-tabs { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.24rem; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; margin: 1rem 0 0.85rem; align-self: flex-start; }
+.sc-tab { padding: 0.3rem 0.82rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); transition: all 0.2s; }
+.sc-tab.active { background: var(--surface-hover); color: var(--text); border: 1px solid var(--border-strong); }
+.sc-panel { display: none; font-size: 0.8rem; color: var(--text-muted); line-height: 1.65; }
+.sc-panel.active { display: block; }
+.sc-panel ul { list-style: none; display: flex; flex-direction: column; gap: 0.38rem; }
+.sc-panel li { padding-left: 0.85rem; position: relative; }
+.sc-panel li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
+
+.showcase-foot { margin-top: auto; padding-top: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.tool-badges { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.tool-badge { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 600; color: var(--text-muted); }
+.sc-actions { display: flex; align-items: center; gap: 0.45rem; }
+.sc-action-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.72rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--border-strong); font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 600; color: var(--text); transition: all 0.2s; }
+.sc-action-btn:hover { border-color: var(--accent); color: var(--accent); }
+.sc-icon-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); transition: all 0.2s; }
+.sc-icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.sc-icon-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+/* SCHEMA GRID & OFF THE CLOCK (ABOUT PAGE) */
+.schema-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+.schema-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.7rem 0.85rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.schema-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.schema-name { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+.schema-cat { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--text-faint); }
+
+.clock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.clock-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem 1rem; }
+.clock-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.25rem; }
+.clock-card h3 { font-size: 0.86rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+.clock-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+/* FOOTER */
+.footer { padding: 2rem 0 1rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+.footer-thanks { font-size: 0.74rem; color: var(--text-faint); margin-bottom: 0.25rem; }
+.footer-sig { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 2.1rem; line-height: 1; color: var(--text); margin-bottom: 0.45rem; }
+.footer-msg { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.76rem; color: var(--text-muted); border-bottom: 1px dashed var(--border-strong); padding-bottom: 0.15rem; transition: color 0.2s, border-color 0.2s; }
+.footer-msg:hover { color: var(--accent); border-color: var(--accent); }
+.footer-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-faint); margin-top: 0.85rem; }
+.footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+.footer-icons { display: flex; gap: 0.45rem; }
+.icon-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); transition: all 0.2s; }
+.icon-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.clock-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
+.avail-live { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); }
+.avail-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+/* FLOATING ICON DOCK (MATCHING SCREENSHOT) */
+.dock {
+  position: fixed;
+  bottom: 1.15rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.55rem;
+  background: var(--dock-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+}
+.dock-icon {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: all 0.18s ease;
+}
+.dock-icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dock-icon:hover { background: var(--surface-hover); color: var(--text); }
+.dock-icon.active { background: var(--text); color: var(--bg); }
+.dock-icon::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--text);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.dock-icon:hover::after { opacity: 1; }
+.dock-sep { width: 1px; height: 18px; background: var(--border); margin: 0 0.2rem; }
+.cmd-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.78rem; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); transition: all 0.18s; }
+.cmd-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+.cmd-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+/* CMD+K MODAL */
+.cmd-backdrop { position: fixed; inset: 0; z-index: 150; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; }
+.cmd-backdrop.open { display: flex; }
+.cmd-modal { width: min(92vw, 480px); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+.cmd-input-wrap { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+.cmd-input { width: 100%; background: none; border: none; color: var(--text); font-size: 0.9rem; outline: none; }
+.cmd-results { max-height: 290px; overflow-y: auto; padding: 0.45rem; }
+.cmd-item { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.75rem; border-radius: 8px; font-size: 0.82rem; color: var(--text); transition: background 0.15s; }
+.cmd-item:hover { background: var(--surface-hover); color: var(--accent); }
+.cmd-item span { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: var(--text-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mode-pill.nudge { animation: none; }
+  .deck-card { transition: none; }
+  .deck-card.fly-out { transform: none !important; opacity: 0 !important; }
+}
+@media (max-width: 680px) {
+  .work-grid, .decks-grid, .schema-grid, .clock-grid { grid-template-columns: 1fr; }
+  .cycle-strip { grid-template-columns: 1fr 1fr; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .showcase-card { grid-template-columns: 1fr; }
+  .showcase-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 190px; }
+  .footer-right { align-items: flex-start; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <header class="topbar">
+    <nav class="mode-switch" aria-label="Portfolio mode">
+      <a href="index.html" class="mode-pill active">Learning</a>
+      <a href="https://chisom-07.github.io" target="_blank" rel="noopener" class="mode-pill external" id="devPill">
+        Developer <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+      <span id="themeIcon">☀</span>
+    </button>
+  </header>
+
+  <section class="sec" style="padding-top:0.75rem;">
+    <div class="sec-head" style="margin-bottom:0.5rem;">
+      <div>
+        <div class="hero-kicker" style="margin-bottom:0.35rem;">Projects <span>•</span> Case Studies</div>
+        <h1 class="hero-script" style="font-size:2.6rem;">Selected Work.</h1>
+      </div>
+      <p class="sec-sub">Interactive learning systems, diagnostic analytics, and EdTech tools built from real classrooms.</p>
+    </div>
+
+    <div class="showcase-list">
+
+      <!-- PROJECT 1: LEARNER PERFORMANCE DASHBOARD -->
+      <article class="showcase-card">
+        <div class="showcase-media">
+          <div class="showcase-frame">
+            <img src="learner-performance-image.png" alt="Learner Performance Analysis & Intervention Dashboard" onerror="this.style.display='none'" />
+          </div>
+        </div>
+        <div class="showcase-body">
+          <div class="showcase-head">
+            <div>
+              <h2 class="showcase-title">Learner Performance Dashboard</h2>
+              <p class="showcase-sub">Diagnostic analytics &amp; 4-tier academic intervention system.</p>
+            </div>
+            <span class="status-pill">COMPLETED</span>
+          </div>
+
+          <div class="sc-tabs" role="tablist">
+            <button type="button" class="sc-tab active" data-target="p1-desc">Description</button>
+            <button type="button" class="sc-tab" data-target="p1-feat">Features</button>
+          </div>
+
+          <div class="sc-panel active" id="p1-desc">
+            Multi-term learning analytics workbook covering 46 learners across 17 subjects (1,150 individual score records). Restructures fragmented term gradesheets into a cross-term diagnostic model that flags recurring gaps and assigns targeted MTSS support tiers.
+          </div>
+          <div class="sc-panel" id="p1-feat">
+            <ul>
+              <li>1,150-row normalized analysis table with anonymised learner IDs (L001–L046)</li>
+              <li>Automated 70% threshold flags and 4-band performance classification</li>
+              <li>Ready-to-use Priority, Targeted, Watch, and Enrichment action plans</li>
+            </ul>
+          </div>
+
+          <div class="showcase-foot">
+            <div class="tool-badges">
+              <span class="tool-badge" title="Excel">XL</span>
+              <span class="tool-badge" title="Analytics">DA</span>
+              <span class="tool-badge" title="MTSS">4T</span>
+            </div>
+            <div class="sc-actions">
+              <a href="case-study.html" class="sc-action-btn">Read Case Study ↗</a>
+              <a href="learner-performance-analysis-and-intervention-dashboard.xlsx" class="sc-icon-btn" title="Download .xlsx" aria-label="Download Excel file" download>
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: PLANT POWER GENIALLY -->
+      <article class="showcase-card">
+        <div class="showcase-media">
+          <div class="showcase-frame">
+            <img src="genially.jpeg" alt="Plant Power: The Photosynthesis Mystery" onerror="this.style.display='none'" />
+          </div>
+        </div>
+        <div class="showcase-body">
+          <div class="showcase-head">
+            <div>
+              <h2 class="showcase-title">Plant Power: Photosynthesis Mystery</h2>
+              <p class="showcase-sub">Self-paced interactive eLearning module for ages 8–9.</p>
+            </div>
+            <span class="status-pill">LIVE</span>
+          </div>
+
+          <div class="sc-tabs" role="tablist">
+            <button type="button" class="sc-tab active" data-target="p2-desc">Description</button>
+            <button type="button" class="sc-tab" data-target="p2-feat">Features</button>
+          </div>
+
+          <div class="sc-panel active" id="p2-desc">
+            Story-driven science module built around Mayer’s Principles of Multimedia Learning. Guides primary learners through plant nutrition via interactive clues, visual scaffolding, and embedded formative checks without cognitive overload.
+          </div>
+          <div class="sc-panel" id="p2-feat">
+            <ul>
+              <li>Detective narrative structure that replaces passive slide reading</li>
+              <li>Interactive hotspots, audio cues, and instant formative feedback</li>
+              <li>Designed for independent tablet or classroom smartboard use</li>
+            </ul>
+          </div>
+
+          <div class="showcase-foot">
+            <div class="tool-badges">
+              <span class="tool-badge" title="Genially">GN</span>
+              <span class="tool-badge" title="Multimedia Learning">ML</span>
+              <span class="tool-badge" title="K-12">K12</span>
+            </div>
+            <div class="sc-actions">
+              <a href="https://view.genially.com/6aa2ad438f9ca5588d12010a" target="_blank" rel="noopener" class="sc-action-btn">Launch Lesson ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: LEARNAID -->
+      <article class="showcase-card">
+        <div class="showcase-media">
+          <div class="showcase-frame">
+            <div class="showcase-art">
+              <span class="thumb-badge">EDTECH TOOL</span>
+              <div>
+                <div class="showcase-art-title">LearnAid</div>
+                <p class="showcase-art-sub">AI-assisted curriculum &amp; lesson structuring workspace for educators.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-body">
+          <div class="showcase-head">
+            <div>
+              <h2 class="showcase-title">LearnAid</h2>
+              <p class="showcase-sub">Turn raw teaching ideas into structured courses faster.</p>
+            </div>
+            <span class="status-pill building">ACTIVE</span>
+          </div>
+
+          <div class="sc-tabs" role="tablist">
+            <button type="button" class="sc-tab active" data-target="p3-desc">Description</button>
+            <button type="button" class="sc-tab" data-target="p3-feat">Features</button>
+          </div>
+
+          <div class="sc-panel active" id="p3-desc">
+            An AI-assisted course generation tool built to eliminate the blank-page bottleneck for busy teachers and instructional designers, turning topic prompts into sequenced learning objectives, activities, and assessments.
+          </div>
+          <div class="sc-panel" id="p3-feat">
+            <ul>
+              <li>Generates structured module outlines aligned to learner level</li>
+              <li>Embeds formative check-for-understanding prompts per lesson</li>
+              <li>Built for rapid curriculum prototyping and workshop prep</li>
+            </ul>
+          </div>
+
+          <div class="showcase-foot">
+            <div class="tool-badges">
+              <span class="tool-badge" title="AI Prompting">AI</span>
+              <span class="tool-badge" title="Instructional Design">ID</span>
+              <span class="tool-badge" title="Web App">WEB</span>
+            </div>
+            <div class="sc-actions">
+              <a href="https://learnaid.lovable.app" target="_blank" rel="noopener" class="sc-action-btn">Open App ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 4: LEARNQUEST -->
+      <article class="showcase-card">
+        <div class="showcase-media">
+          <div class="showcase-frame">
+            <div class="showcase-art">
+              <span class="thumb-badge">LMS PLATFORM</span>
+              <div>
+                <div class="showcase-art-title">LearnQuest</div>
+                <p class="showcase-art-sub">Database-backed LMS for course delivery &amp; learner progress tracking.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-body">
+          <div class="showcase-head">
+            <div>
+              <h2 class="showcase-title">LearnQuest</h2>
+              <p class="showcase-sub">Custom learning management &amp; progress tracking platform.</p>
+            </div>
+            <span class="status-pill building">BUILDING</span>
+          </div>
+
+          <div class="sc-tabs" role="tablist">
+            <button type="button" class="sc-tab active" data-target="p4-desc">Description</button>
+            <button type="button" class="sc-tab" data-target="p4-feat">Features</button>
+          </div>
+
+          <div class="sc-panel active" id="p4-desc">
+            Full-stack EdTech learning platform engineered with Supabase authentication and custom SMTP workflows to deliver structured modules and monitor individual learner completion and mastery.
+          </div>
+          <div class="sc-panel" id="p4-feat">
+            <ul>
+              <li>Authenticated student accounts with secure password-reset workflows</li>
+              <li>Database-backed progress tracking across structured learning paths</li>
+              <li>Hosted on Vercel under Odiuko Educational Services</li>
+            </ul>
+          </div>
+
+          <div class="showcase-foot">
+            <div class="tool-badges">
+              <span class="tool-badge" title="Supabase">SB</span>
+              <span class="tool-badge" title="Vercel">VC</span>
+              <span class="tool-badge" title="LMS">LMS</span>
+            </div>
+            <div class="sc-actions">
+              <a href="https://learnquest.odiuko.ng" target="_blank" rel="noopener" class="sc-action-btn">Open LMS ↗</a>
+              <a href="https://github.com/Chisom-07/LearnQuestII" target="_blank" rel="noopener" class="sc-icon-btn" title="GitHub Repository" aria-label="GitHub Repository">
+                <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+<nav class="dock" aria-label="Primary navigation dock">
+  <a href="index.html" class="dock-icon" data-tip="Home" aria-label="Home">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+  </a>
+  <a href="projects.html" class="dock-icon active" data-tip="Projects & Case Studies" aria-label="Projects and Case Studies">
+    <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+  </a>
+  <a href="about.html" class="dock-icon" data-tip="About Me" aria-label="About Me">
+    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+  </a>
+  <a href="mailto:chisomruth07@gmail.com?subject=Hello%20Ruth" class="dock-icon" data-tip="Send a Note" aria-label="Send a Note">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+  </a>
+  <span class="dock-sep"></span>
+  <button type="button" class="cmd-btn" id="openCmd" aria-label="Search portfolio">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <span>Ctrl K</span>
+  </button>
+</nav>
+
+
+<script>
+document.querySelectorAll('.showcase-card').forEach(card => {
+  const tabs = card.querySelectorAll('.sc-tab');
+  const panels = card.querySelectorAll('.sc-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById(tab.dataset.target);
+      if (target) target.classList.add('active');
+    });
+  });
+});
+</script>
+
+  <footer class="footer" id="contact">
+    <div>
+      <div class="footer-thanks">thanks for stopping by.</div>
+      <div class="footer-sig">Ruth Ayogu</div>
+      <a href="mailto:chisomruth07@gmail.com?subject=Hello%20Ruth" class="footer-msg">send me a quick message ↗</a>
+      <div class="footer-meta">Lagos, Nigeria · © 2026 Ruth Ayogu</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-icons">
+        <a href="https://github.com/Chisom-07" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/ruth-ayogu" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="mailto:chisomruth07@gmail.com" class="icon-btn" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="ruth-ayogu-learning-specialist-cv.pdf" class="icon-btn" aria-label="Download CV" title="Download CV" download>
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </a>
+      </div>
+      <div class="clock-pill" id="lagosClock">--:--:-- WAT</div>
+      <div class="avail-live">available for work</div>
+    </div>
+  </footer>
+</div>
+
+<div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick search">
+  <div class="cmd-modal">
+    <div class="cmd-input-wrap">
+      <span style="color:var(--accent);font-family:'JetBrains Mono',monospace;">/</span>
+      <input type="text" class="cmd-input" id="cmdInput" placeholder="Search projects, about me, case study, tools..." autocomplete="off" />
+      <button type="button" id="closeCmd" style="font-size:0.75rem;color:var(--text-faint);">ESC</button>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<script>
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+function applyTheme(t) {
+  root.setAttribute('data-theme', t);
+  if (themeIcon) themeIcon.textContent = t === 'dark' ? '☀' : '☾';
+  localStorage.setItem('ruth-theme', t);
+  if (typeof drawAllCharts === 'function') drawAllCharts();
+}
+applyTheme(localStorage.getItem('ruth-theme') || 'dark');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+}
+
+const devPill = document.getElementById('devPill');
+const devDot = document.getElementById('devDot');
+if (devPill && devDot) {
+  if (localStorage.getItem('dev-pill-seen') === '1') { devDot.classList.add('seen'); devPill.classList.remove('nudge'); }
+  devPill.addEventListener('click', () => { devDot.classList.add('seen'); localStorage.setItem('dev-pill-seen', '1'); });
+}
+
+function updateClock() {
+  const el = document.getElementById('lagosClock');
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(new Date()).toUpperCase();
+  el.textContent = `${fmt} WAT`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+const searchItems = [
+  { label: 'Home — Ruth Ayogu Portfolio', tag: 'Page', url: 'index.html' },
+  { label: 'Projects & Case Studies Showcase', tag: 'Page', url: 'projects.html' },
+  { label: 'About Me — Profile, Schema & Off the Clock', tag: 'Page', url: 'about.html' },
+  { label: 'Full Case Study: Learner Performance & Intervention Dashboard', tag: 'Case Study', url: 'case-study.html' },
+  { label: 'Download Excel Dashboard (.xlsx)', tag: 'File', url: 'learner-performance-analysis-and-intervention-dashboard.xlsx' },
+  { label: 'Plant Power: The Photosynthesis Mystery (Genially)', tag: 'eLearning', url: 'https://view.genially.com/6aa2ad438f9ca5588d12010a' },
+  { label: 'LearnAid — AI Course Generator', tag: 'EdTech Tool', url: 'https://learnaid.lovable.app' },
+  { label: 'LearnQuest — Learning Management System', tag: 'LMS Tool', url: 'https://learnquest.odiuko.ng' },
+  { label: 'Switch to Developer Portfolio ↗', tag: 'External', url: 'https://chisom-07.github.io' },
+  { label: 'Email Ruth (chisomruth07@gmail.com)', tag: 'Contact', url: 'mailto:chisomruth07@gmail.com' },
+  { label: 'LinkedIn Profile', tag: 'Contact', url: 'https://linkedin.com/in/ruth-ayogu' },
+  { label: 'GitHub (@Chisom-07)', tag: 'Contact', url: 'https://github.com/Chisom-07' }
+];
+
+const cmdBackdrop = document.getElementById('cmdBackdrop');
+const cmdInput = document.getElementById('cmdInput');
+const cmdResults = document.getElementById('cmdResults');
+
+function renderCmd(q = '') {
+  const term = q.trim().toLowerCase();
+  const filtered = searchItems.filter(i => i.label.toLowerCase().includes(term) || i.tag.toLowerCase().includes(term));
+  cmdResults.innerHTML = filtered.length
+    ? filtered.map(i => `<a href="${i.url}" ${i.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="cmd-item">${i.label}<span>${i.tag}</span></a>`).join('')
+    : '<div class="cmd-item" style="color:var(--text-faint);">No matching items found.</div>';
+}
+
+function openPalette() { cmdBackdrop.classList.add('open'); cmdInput.value = ''; renderCmd(); setTimeout(() => cmdInput.focus(), 30); }
+function closePalette() { cmdBackdrop.classList.remove('open'); }
+
+document.getElementById('openCmd').addEventListener('click', openPalette);
+document.getElementById('closeCmd').addEventListener('click', closePalette);
+cmdBackdrop.addEventListener('click', e => { if (e.target === cmdBackdrop) closePalette(); });
+cmdResults.addEventListener('click', e => { if (e.target.closest('.cmd-item')) closePalette(); });
+cmdInput.addEventListener('input', e => renderCmd(e.target.value));
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdBackdrop.classList.contains('open') ? closePalette() : openPalette(); }
+  else if (e.key === 'Escape' && cmdBackdrop.classList.contains('open')) closePalette();
+});
+</script>
+</body>
+</html>
+
