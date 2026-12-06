@@ -430,6 +430,37 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
   .showcase-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 190px; }
   .footer-right { align-items: flex-start; }
 }
+
+/* CREDENTIALS: REAL CERTIFICATES */
+.cert-label { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.65rem; }
+.cert-label span { color: var(--accent); margin-right: 0.35rem; }
+.cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+.cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease; }
+.cert-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.cert-thumb { position: relative; display: block; width: 100%; aspect-ratio: 1.45; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--border); cursor: zoom-in; }
+.cert-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.cert-card:hover .cert-thumb img { transform: scale(1.04); }
+.cert-view { position: absolute; right: 0.55rem; bottom: 0.55rem; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 600; padding: 0.22rem 0.55rem; border-radius: 999px; background: var(--dock-bg); border: 1px solid var(--border-strong); color: var(--text); opacity: 0; transform: translateY(4px); transition: all 0.2s ease; }
+.cert-card:hover .cert-view, .cert-thumb:focus-visible .cert-view { opacity: 1; transform: none; }
+.cert-body { padding: 0.8rem 0.9rem 0.85rem; display: flex; flex-direction: column; flex: 1; }
+.cert-issuer { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.cert-title { font-size: 0.84rem; font-weight: 600; color: var(--text); line-height: 1.35; margin-top: 0.3rem; }
+.cert-detail { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.25rem; line-height: 1.4; }
+.cert-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; padding-top: 0.65rem; border-top: 1px dashed var(--border); margin-top: 0.7rem; }
+.cert-date { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--text-faint); }
+.cert-link { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 600; color: var(--accent); }
+.cert-link:hover { text-decoration: underline; }
+.cert-label-2 { margin-top: 1.5rem; }
+.cert-note { font-size: 0.7rem; color: var(--text-faint); margin-top: 0.9rem; }
+
+.lb { position: fixed; inset: 0; z-index: 160; background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 0.8rem; padding: 1.25rem; }
+.lb.open { display: flex; }
+.lb img { max-width: min(94vw, 980px); max-height: 78vh; border-radius: 8px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); background: #fff; }
+.lb-cap { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1rem; font-size: 0.8rem; color: #e8e8ee; text-align: center; }
+.lb-cap b { font-weight: 600; }
+.lb-cap a { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); }
+.lb-close { position: absolute; top: 1rem; right: 1rem; width: 38px; height: 38px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); font-size: 1.1rem; line-height: 1; }
+@media (max-width: 680px) { .cert-grid { grid-template-columns: 1fr; } }
 </style>
 
 </head>
@@ -510,7 +541,7 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
             <ul class="exp-bullets">
               <li>Design individualized diagnostic and remediation pathways for K–12 learners in mathematics, literacy, and sciences.</li>
               <li>Build interactive eLearning modules and custom EdTech platforms (LearnQuest &amp; LearnAid) to close recurring skill gaps.</li>
-              <li>Deliver tutor coaching for learners.</li>
+              <li>Deliver cohort-based virtual workshops and tutor coaching for 50+ educators and learners.</li>
             </ul>
             <div class="exp-stack-col">
               <div class="stack-lbl">Stack</div>
@@ -570,30 +601,23 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
           <div class="exp-grid">
             <div class="exp-roles">
               <div class="role-step">
-                <div class="role-title">Administrator <span>Jan 2025 – May 2026</span></div>
+                <div class="role-title">Administrator <span>20XX – 20XX</span></div>
                 <ul class="exp-bullets">
-                  <li>Managed the school's pupil record and results database, analysing academic, attendance and assessment data for 359+ pupils.</li>
-                  <li>Planned and coordinated school events, including the end-of-session party, the schools 10th anniversary and cultural day.</li>
+                  <li>Delivered teacher training sessions for school staff.</li>
                   <li>Led digital tool adoption across teaching teams.</li>
-                  <li>Served as PTA Secretary, taking minutes and keeping records of meetings.</li>
-                  <li>Ran day-to-day office administration and reporting to school leadership.</li>
                 </ul>
               </div>
               <div class="role-step">
-                <div class="role-title">Class Teacher <span>Jun 2022 – May 2026</span></div>
+                <div class="role-title">Class Teacher <span>20XX – 20XX</span></div>
                 <ul class="exp-bullets">
                   <li>Conducted multi-term cohort analysis across 46 learners and 17 subjects (1,150 score records) to build a 4-tier intervention dashboard.</li>
                   <li>Led classroom instruction and differentiated curriculum planning.</li>
-                  <li>Introduced technological tools which improved work delivery by 60%.</li>
-                  <li>Coached pupils to first place in two consecutive diction competition and first runner up in maths competition (BUSBAM YSMC) and many others.</li>
-                  <li>Used games and interactive activities to reinforce lessons.</li>
                 </ul>
               </div>
               <div class="role-step">
-                <div class="role-title">Assistant Teacher <span>Feb 2022 – Jun 2022</span></div>
+                <div class="role-title">Assistant Teacher <span>20XX – 20XX</span></div>
                 <ul class="exp-bullets">
-                  <li>Supported classroom management and continuous assessment tracking.</li>
-                  <li>Prepared instructional aids and classroom display to support teacher's lesson delivery.</li>
+                  <li>[Add one outcome from your assistant teacher role]</li>
                 </ul>
               </div>
             </div>
@@ -707,147 +731,78 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
   <section class="sec" id="credentials">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title">Credentials &amp; Toolkit</h2>
-        <p class="sec-sub">Tap or swipe any top card to cycle the deck. Links open verification directly.</p>
+        <h2 class="sec-title">Credentials</h2>
+        <p class="sec-sub">Real certificates with verification links. Tap one to view it full size.</p>
       </div>
     </div>
 
-    <div class="decks-grid">
-      <div class="deck-group" data-deck="design">
-        <div class="deck-header">
-          <h3 class="deck-heading">Learning Design</h3>
-          <span class="deck-counter" aria-live="polite">1 / 4</span>
+    <div class="cert-label"><span>/</span>Learning design</div>
+    <div class="cert-grid">
+      <article class="cert-card">
+        <button type="button" class="cert-thumb" data-full="certificates/cert-multimedia-elearning.jpg" data-title="Multimedia for e-Learning" data-meta="Learning Sciences for Innovators · Mar 5, 2026" data-verify="https://cmulearn.org/verify-certificate/ZjJhLyPiedzT4uv/?certificate_id=ZjJhLyPiedzT4uv" aria-label="View certificate: Multimedia for e-Learning">
+          <img src="certificates/cert-multimedia-elearning.jpg" alt="Certificate of Completion: Multimedia for e-Learning" loading="lazy" />
+          <span class="cert-view">View ⤢</span>
+        </button>
+        <div class="cert-body">
+          <div class="cert-issuer">Learning Sciences for Innovators</div>
+          <h3 class="cert-title">Multimedia for e-Learning</h3>
+          <p class="cert-detail">In collaboration with Carnegie Mellon University</p>
+          <div class="cert-foot"><span class="cert-date">Mar 5, 2026</span><a href="https://cmulearn.org/verify-certificate/ZjJhLyPiedzT4uv/?certificate_id=ZjJhLyPiedzT4uv" target="_blank" rel="noopener" class="cert-link">Verify ↗</a></div>
         </div>
-        <div class="deck-stage" role="region" aria-label="Learning Design credentials deck">
-          <div class="deck-card" data-pos="0">
-            <div>
-              <div class="card-issuer">Multimedia Learning</div>
-              <div class="card-title">Mayer’s Principles &amp; eLearning</div>
-              <div class="card-detail">Storyboarding, cognitive load reduction &amp; Genially modules.</div>
-            </div>
-            <a href="https://view.genially.com/6aa2ad438f9ca5588d12010a" target="_blank" rel="noopener" class="card-verify">View certificate ↗</a>
-          </div>
-          <div class="deck-card" data-pos="1">
-            <div>
-              <div class="card-issuer">Curriculum</div>
-              <div class="card-title">Differentiated Instruction</div>
-              <div class="card-detail">Adapting K–12 literacy &amp; numeracy for mixed-ability cohorts.</div>
-            </div>
-            <a href="#credentials" class="card-verify">View certificate ↗</a>
-          </div>
-          <div class="deck-card" data-pos="2">
-            <div>
-              <div class="card-issuer">Mastery Design</div>
-              <div class="card-title">Scaffolded Assessment</div>
-              <div class="card-detail">Formative checks embedded inside self-paced digital lessons.</div>
-            </div>
-            <a href="#credentials" class="card-verify">View certificate ↗</a>
-          </div>
-          <div class="deck-card" data-pos="hidden">
-            <div>
-              <div class="card-issuer">Visual Media</div>
-              <div class="card-title">Interactive Storytelling</div>
-              <div class="card-detail">Genially &amp; Canva courseware built for active learner discovery.</div>
-            </div>
-            <a href="#credentials" class="card-verify">View certificate ↗</a>
-          </div>
+      </article>
+      <article class="cert-card">
+        <button type="button" class="cert-thumb" data-full="certificates/cert-educational-game-design.jpg" data-title="Educational Game Design" data-meta="Learning Sciences for Innovators · Apr 17, 2026" data-verify="https://cmulearn.org/verify-certificate/yhvjFfcNuoqOVzD/?certificate_id=yhvjFfcNuoqOVzD" aria-label="View certificate: Educational Game Design">
+          <img src="certificates/cert-educational-game-design.jpg" alt="Certificate of Completion: Educational Game Design" loading="lazy" />
+          <span class="cert-view">View ⤢</span>
+        </button>
+        <div class="cert-body">
+          <div class="cert-issuer">Learning Sciences for Innovators</div>
+          <h3 class="cert-title">Educational Game Design</h3>
+          <p class="cert-detail">In collaboration with Carnegie Mellon University</p>
+          <div class="cert-foot"><span class="cert-date">Apr 17, 2026</span><a href="https://cmulearn.org/verify-certificate/yhvjFfcNuoqOVzD/?certificate_id=yhvjFfcNuoqOVzD" target="_blank" rel="noopener" class="cert-link">Verify ↗</a></div>
         </div>
-        <div class="deck-controls">
-          <span class="deck-hint">Tap card or swipe</span>
-          <button type="button" class="deck-next">Next →</button>
+      </article>
+      <article class="cert-card">
+        <button type="button" class="cert-thumb" data-full="certificates/cert-lms-foundations.jpg" data-title="Foundations of Learning Management Systems (LMS)" data-meta="LinkedIn Learning · Mar 7, 2026" aria-label="View certificate: Foundations of Learning Management Systems (LMS)">
+          <img src="certificates/cert-lms-foundations.jpg" alt="LinkedIn Learning certificate: Foundations of Learning Management Systems" loading="lazy" />
+          <span class="cert-view">View ⤢</span>
+        </button>
+        <div class="cert-body">
+          <div class="cert-issuer">LinkedIn Learning</div>
+          <h3 class="cert-title">Foundations of Learning Management Systems (LMS)</h3>
+          <p class="cert-detail">Course completion certificate</p>
+          <div class="cert-foot"><span class="cert-date">Mar 7, 2026</span><button type="button" class="cert-link" data-copy="8a8dae5579ff7d2f84afad6eea846c7b8b273b6d7027b1c9e53eaea41690b62a">Copy credential ID</button></div>
         </div>
-      </div>
-
-      <div class="deck-group" data-deck="tech">
-        <div class="deck-header">
-          <h3 class="deck-heading">Tech &amp; Analytics</h3>
-          <span class="deck-counter" aria-live="polite">1 / 4</span>
-        </div>
-        <div class="deck-stage" role="region" aria-label="Tech and Analytics credentials deck">
-          <div class="deck-card" data-pos="0">
-            <div>
-              <div class="card-issuer">Learning Analytics</div>
-              <div class="card-title">Excel &amp; Cohort Dashboards</div>
-              <div class="card-detail">Multi-term data reshaping, threshold flags &amp; trend tracking.</div>
-            </div>
-            <a href="case-study.html" class="card-verify">View certificate ↗</a>
-          </div>
-          <div class="deck-card" data-pos="1">
-            <div>
-              <div class="card-issuer">EdTech Systems</div>
-              <div class="card-title">LMS &amp; Supabase Architecture</div>
-              <div class="card-detail">Authentication, learner progress tracking &amp; course delivery.</div>
-            </div>
-            <a href="https://learnquest.odiuko.ng" target="_blank" rel="noopener" class="card-verify">View certificate ↗</a>
-          </div>
-          <div class="deck-card" data-pos="2">
-            <div>
-              <div class="card-issuer">AI Workflows</div>
-              <div class="card-title">AI-Assisted Course Design</div>
-              <div class="card-detail">Rapid curriculum prototyping with LearnAid &amp; prompt systems.</div>
-            </div>
-            <a href="https://learnaid.lovable.app" target="_blank" rel="noopener" class="card-verify">View certificate ↗</a>
-          </div>
-          <div class="deck-card" data-pos="hidden">
-            <div>
-              <div class="card-issuer">Computer Science</div>
-              <div class="card-title">Web &amp; Data Foundations</div>
-              <div class="card-detail">Front-end deployment, spreadsheet automation &amp; digital ops.</div>
-            </div>
-            <a href="https://github.com/Chisom-07" target="_blank" rel="noopener" class="card-verify">View certificate ↗</a>
-          </div>
-        </div>
-        <div class="deck-controls">
-          <span class="deck-hint">Tap card or swipe</span>
-          <button type="button" class="deck-next">Next →</button>
-        </div>
-      </div>
-
-      <div class="deck-group" data-deck="teaching">
-        <div class="deck-header">
-          <h3 class="deck-heading">Teaching</h3>
-          <span class="deck-counter" aria-live="polite">1 / 4</span>
-        </div>
-        <div class="deck-stage" role="region" aria-label="Teaching credentials deck">
-          <div class="deck-card" data-pos="0">
-            <div>
-              <div class="card-issuer">1 Million Teachers</div>
-              <div class="card-title">Educator Empowerment</div>
-              <div class="card-detail">Teacher training cohorts &amp; state stakeholder mobilization.</div>
-            </div>
-            <a href="#credentials" class="card-verify">View certificate ↗</a>
-          </div>
-          <div class="deck-card" data-pos="1">
-            <div>
-              <div class="card-issuer">MTSS / RTI</div>
-              <div class="card-title">4-Tier Academic Intervention</div>
-              <div class="card-detail">Priority, Targeted, Watch &amp; Enrichment support pathways.</div>
-            </div>
-            <a href="case-study.html" class="card-verify">View certificate ↗</a>
-          </div>
-          <div class="deck-card" data-pos="2">
-            <div>
-              <div class="card-issuer">Diagnostics</div>
-              <div class="card-title">Root-Cause Gap Analysis</div>
-              <div class="card-detail">Isolating recurring subject gaps vs. one-off test dips.</div>
-            </div>
-            <a href="#credentials" class="card-verify">View certificate ↗</a>
-          </div>
-          <div class="deck-card" data-pos="hidden">
-            <div>
-              <div class="card-issuer">Facilitation</div>
-              <div class="card-title">Virtual Cohort Leadership</div>
-              <div class="card-detail">Live Zoom workshops &amp; individualized K–12 remediation plans.</div>
-            </div>
-            <a href="#credentials" class="card-verify">View certificate ↗</a>
-          </div>
-        </div>
-        <div class="deck-controls">
-          <span class="deck-hint">Tap card or swipe</span>
-          <button type="button" class="deck-next">Next →</button>
-        </div>
-      </div>
+      </article>
     </div>
+    <div class="cert-label cert-label-2"><span>/</span>Teaching &amp; delivery</div>
+    <div class="cert-grid">
+      <article class="cert-card">
+        <button type="button" class="cert-thumb" data-full="certificates/cert-digital-teacher-unesco.jpg" data-title="The Digital Teacher (English)" data-meta="UNESCO MGIEP · Jan 2026" data-verify="https://www.framerspace.com/verifyCertificate" data-code="2b01dea1-effc-4e70-9a90-0eb0342c70b9" aria-label="View certificate: The Digital Teacher (English)">
+          <img src="certificates/cert-digital-teacher-unesco.jpg" alt="UNESCO MGIEP certificate: The Digital Teacher (English)" loading="lazy" />
+          <span class="cert-view">View ⤢</span>
+        </button>
+        <div class="cert-body">
+          <div class="cert-issuer">UNESCO MGIEP</div>
+          <h3 class="cert-title">The Digital Teacher (English)</h3>
+          <p class="cert-detail">Mahatma Gandhi Institute of Education for Peace and Sustainable Development</p>
+          <div class="cert-foot"><span class="cert-date">Jan 2026</span><a href="https://www.framerspace.com/verifyCertificate" target="_blank" rel="noopener" class="cert-link">Verify ↗</a></div>
+        </div>
+      </article>
+      <article class="cert-card">
+        <button type="button" class="cert-thumb" data-full="certificates/cert-project-management-kaya.jpg" data-title="Project Management Leadership" data-meta="Kaya · Humanitarian Leadership Academy · Jan 13, 2026" aria-label="View certificate: Project Management Leadership">
+          <img src="certificates/cert-project-management-kaya.jpg" alt="Kaya certificate of completion: Project Management Leadership" loading="lazy" />
+          <span class="cert-view">View ⤢</span>
+        </button>
+        <div class="cert-body">
+          <div class="cert-issuer">Kaya · Humanitarian Leadership Academy</div>
+          <h3 class="cert-title">Project Management Leadership</h3>
+          <p class="cert-detail">Course provided by Learning Pool</p>
+          <div class="cert-foot"><span class="cert-date">Jan 13, 2026</span><button type="button" class="cert-link" data-copy="0637506812RA">Copy credential ID</button></div>
+        </div>
+      </article>
+    </div>
+    <p class="cert-note">My full name is Ayogu Ruth Chisom, so some certificates read Ruth Chisom or Ruth Ayogu.</p>
   </section>
 
   <section class="sec" id="process">
@@ -972,6 +927,13 @@ document.querySelectorAll('.deck-group').forEach(group => {
   </footer>
 </div>
 
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate viewer">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close certificate viewer">✕</button>
+  <img id="lbImg" src="" alt="" />
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
 <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick search">
   <div class="cmd-modal">
     <div class="cmd-input-wrap">
@@ -1064,6 +1026,42 @@ function updateProgress() {
 window.addEventListener('scroll', () => { if (!progressTick) { progressTick = true; requestAnimationFrame(updateProgress); } }, { passive: true });
 window.addEventListener('resize', updateProgress);
 updateProgress();
+
+/* certificate viewer + copy credential ID */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+let lbReturn = null;
+function openCert(btn) {
+  lbReturn = btn;
+  lbImg.src = btn.dataset.full;
+  lbImg.alt = btn.dataset.title;
+  lbCap.innerHTML = '';
+  const b = document.createElement('b'); b.textContent = btn.dataset.title;
+  const m = document.createElement('span'); m.textContent = btn.dataset.meta;
+  lbCap.append(b, m);
+  if (btn.dataset.code) {
+    const c = document.createElement('span'); c.textContent = 'Verification code: ' + btn.dataset.code; lbCap.append(c);
+  }
+  if (btn.dataset.verify) {
+    const a = document.createElement('a');
+    a.href = btn.dataset.verify; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Verify ↗';
+    lbCap.append(a);
+  }
+  lb.classList.add('open');
+  document.getElementById('lbClose').focus();
+}
+function closeCert() { lb.classList.remove('open'); if (lbReturn) lbReturn.focus(); }
+document.querySelectorAll('.cert-thumb').forEach(btn => btn.addEventListener('click', () => openCert(btn)));
+document.getElementById('lbClose').addEventListener('click', closeCert);
+lb.addEventListener('click', e => { if (e.target === lb) closeCert(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeCert(); });
+document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => {
+  const original = btn.textContent;
+  const done = () => { btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = original; }, 1600); };
+  if (navigator.clipboard) { navigator.clipboard.writeText(btn.dataset.copy).then(done, () => {}); }
+}));
 </script>
 </body>
 </html>
+
